@@ -59,6 +59,24 @@ def handle_find():
     show_books(books)
 
 
+def handle_read():
+    print("\nToggle Read Status\n")
+
+    title = input("Enter the title of the book: ").strip()
+    book = collection.find_book_by_title(title)
+
+    if not book:
+        print(f"\nBook '{title}' not found.\n")
+        return
+
+    if book.read:
+        collection.mark_as_unread(title)
+        print(f"\n'{title}' marked as unread.\n")
+    else:
+        collection.mark_as_read(title)
+        print(f"\n'{title}' marked as read.\n")
+
+
 def show_help():
     print("""
 Book Collection Helper
@@ -68,6 +86,7 @@ Commands:
   add      - Add a new book
   remove   - Remove a book by title
   find     - Find books by author
+  read     - Toggle read/unread status
   help     - Show this help message
 """)
 
@@ -87,6 +106,8 @@ def main():
         handle_remove()
     elif command == "find":
         handle_find()
+    elif command == "read":
+        handle_read()
     elif command == "help":
         show_help()
     else:
